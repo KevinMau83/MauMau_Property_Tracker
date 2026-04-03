@@ -1,0 +1,21 @@
+{
+  "name": "MauMau Property Tracker V4",
+  "short_name": "MauMau V4",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#d8ebfa",
+  "theme_color": "#a9d5f5",
+  "description": "Branded mobile-friendly property expense and tax report tracker for MauMau Properties.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

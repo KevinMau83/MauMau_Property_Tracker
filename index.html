@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MauMau Property Tracker V4</title>
+  <meta name="theme-color" content="#a9d5f5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MauMau V4" />
+  <meta name="description" content="Branded, mobile-friendly property expense, profit, receipt, mileage, and tax-report tracking for MauMau Properties." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="appSplash" class="app-splash" aria-hidden="true">
+    <img src="logo.png" alt="MauMau Properties" class="splash-logo" />
+    <div class="splash-text">Loading MauMau Property Tracker…</div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand-block">
+      <img src="logo.png" alt="MauMau Properties Logo" class="brand-logo" />
+      <div>
+        <h1>MauMau Property Tracker V4</h1>
+        <p class="sub">Professional mobile-friendly tax tracking for flips, rentals, land, and development jobs.</p>
+      </div>
+    </div>
+    <div class="top-actions wrap">
+      <button id="installBtn" class="btn btn-secondary hidden">Install</button>
+      <button id="themeBtn" class="btn btn-secondary">Dark Mode</button>
+      <button id="backupBtn" class="btn btn-secondary">Export Backup</button>
+      <label class="btn btn-secondary file-label">Import Backup<input id="restoreInput" type="file" accept="application/json" hidden /></label>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="panel sidebar">
+      <div class="panel-header">
+        <h2>Jobs</h2>
+        <button id="newJobBtn" class="btn">+ New Job</button>
+      </div>
+      <div class="stack-sm">
+        <input id="jobSearch" type="search" placeholder="Search jobs, address, notes..." />
+        <div class="toolbar wrap">
+          <select id="jobFilterStatus">
+            <option value="">All statuses</option>
+            <option>Planning</option>
+            <option>Purchased</option>
+            <option>Rehab Active</option>
+            <option>Listed</option>
+            <option>Sold Pending</option>
+            <option>Closed</option>
+            <option>Hold / Rental</option>
+            <option>Archived</option>
+          </select>
+          <select id="jobSort">
+            <option value="updated">Recently Updated</option>
+            <option value="profit">Highest Profit</option>
+            <option value="year">Tax Year</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+      </div>
+      <div id="jobList" class="job-list"></div>
+    </aside>
+
+    <section class="main-content">
+      <section class="panel">
+        <div class="panel-header stretch">
+          <div>
+            <h2>Dashboard</h2>
+            <p class="muted">Snapshot across all MauMau jobs for the selected tax year.</p>
+          </div>
+          <div class="toolbar wrap">
+            <select id="annualYear"></select>
+            <button id="annualReportBtn" class="btn btn-secondary">Annual PDF / Print</button>
+            <button id="annualCsvBtn" class="btn btn-secondary">Annual CSV</button>
+          </div>
+        </div>
+        <div class="stats-grid dashboard-grid">
+          <article class="stat-card"><span>Jobs</span><strong id="dashJobs">0</strong></article>
+          <article class="stat-card"><span>Expenses</span><strong id="dashExpenses">$0.00</strong></article>
+          <article class="stat-card"><span>Income</span><strong id="dashIncome">$0.00</strong></article>
+          <article class="stat-card"><span>Estimated Profit</span><strong id="dashProfit">$0.00</strong></article>
+          <article class="stat-card"><span>Mileage Miles</span><strong id="dashMiles">0</strong></article>
+          <article class="stat-card"><span>Receipts</span><strong id="dashReceipts">0</strong></article>
+          <article class="stat-card"><span>Missing Receipts</span><strong id="dashMissingReceipts">0</strong></article>
+          <article class="stat-card"><span>Last Backup</span><strong id="dashBackup">Never</strong></article>
+        </div>
+        <div class="two-panel-grid mt16">
+          <section class="inner-card">
+            <div class="panel-header"><h3>Expense Categories</h3></div>
+            <div id="annualCategorySummary" class="summary-list"></div>
+          </section>
+          <section class="inner-card">
+            <div class="panel-header"><h3>Vendor Summary</h3></div>
+            <div id="annualVendorSummary" class="summary-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header stretch">
+          <div>
+            <h2 id="jobHeading">No job selected</h2>
+            <p id="jobSubheading" class="muted">Create a job to begin.</p>
+          </div>
+          <div class="toolbar wrap">
+            <button id="saveJobBtn" class="btn" disabled>Save Job</button>
+            <button id="deleteJobBtn" class="btn btn-danger" disabled>Delete Job</button>
+          </div>
+        </div>
+
+        <form id="jobForm" class="form-grid two-col">
+          <input id="jobId" type="hidden" />
+          <label>Job / Property Name<input id="jobName" required /></label>
+          <label>Property Address<input id="jobAddress" /></label>
+          <label>Job Type
+            <select id="jobType">
+              <option>Flip</option>
+              <option>Rental</option>
+              <option>Land Hold</option>
+              <option>Short-Term Rental</option>
+              <option>Development</option>
+              <option>Commercial</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="jobStatus">
+              <option>Planning</option>
+              <option>Purchased</option>
+              <option>Rehab Active</option>
+              <option>Listed</option>
+              <option>Sold Pending</option>
+              <option>Closed</option>
+              <option>Hold / Rental</option>
+              <option>Archived</option>
+            </select>
+          </label>
+          <label>Tax Year<input id="jobTaxYear" type="number" min="2020" max="2100" /></label>
+          <label>Project Code / Nickname<input id="jobCode" placeholder="Optional internal code" /></label>
+          <label>Purchase Date<input id="jobPurchaseDate" type="date" /></label>
+          <label>Sale / Closing Date<input id="jobSaleDate" type="date" /></label>
+          <label>Purchase Price<input id="jobPurchasePrice" type="number" min="0" step="0.01" /></label>
+          <label>Sale Price<input id="jobSalePrice" type="number" min="0" step="0.01" /></label>
+          <label>Purchase Closing Costs<input id="jobPurchaseClosingCosts" type="number" min="0" step="0.01" /></label>
+          <label>Sale Closing Costs<input id="jobSaleClosingCosts" type="number" min="0" step="0.01" /></label>
+          <label>Loan Principal Payoff<input id="jobLoanPrincipal" type="number" min="0" step="0.01" /></label>
+          <label>Loan Interest / Points / Fees<input id="jobLoanInterestFees" type="number" min="0" step="0.01" /></label>
+          <label class="full">Tax Preparer Notes<textarea id="jobTaxNotes" rows="2" placeholder="Anything your tax pro should know or review"></textarea></label>
+          <label class="full">General Notes<textarea id="jobNotes" rows="3"></textarea></label>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header stretch">
+          <div>
+            <h2>Expense & Income Ledger</h2>
+            <p class="muted">Track expenses, revenue, classifications, vendors, and multiple attachments.</p>
+          </div>
+          <div class="toolbar wrap">
+            <button id="saveEntryBtn" class="btn" disabled>Save Entry</button>
+            <button id="clearEntryBtn" class="btn btn-secondary" disabled>Clear Entry</button>
+          </div>
+        </div>
+
+        <form id="entryForm" class="form-grid entry-grid">
+          <input id="editingEntryId" type="hidden" />
+          <label>Date<input id="entryDate" type="date" required /></label>
+          <label>Type
+            <select id="entryType">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </label>
+          <label>Category
+            <select id="entryCategory"></select>
+          </label>
+          <label>Classification
+            <select id="entryClassification">
+              <option>Deductible Expense</option>
+              <option>Capitalized Cost</option>
+              <option>Non-Deductible / Personal</option>
+              <option>Income</option>
+            </select>
+          </label>
+          <label>Vendor / Source<input id="entryVendor" list="vendorList" /></label>
+          <label>Amount<input id="entryAmount" type="number" min="0" step="0.01" required /></label>
+          <label>Receipt / Ref #<input id="entryReceiptRef" /></label>
+          <label>Payment Method
+            <select id="entryPaymentMethod">
+              <option>Card</option>
+              <option>Cash</option>
+              <option>Check</option>
+              <option>Wire / ACH</option>
+              <option>Loan Draw</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="full">Description<input id="entryDescription" placeholder="What was this for?" required /></label>
+          <label class="full">Custom Category (optional)<input id="entryCustomCategory" placeholder="Use this if none of the built-ins fit" /></label>
+          <label class="full">Attachments (images or PDFs, multiple allowed)
+            <input id="entryAttachments" type="file" accept="image/*,application/pdf" capture="environment" multiple />
+          </label>
+          <div class="full">
+            <div id="attachmentPreview" class="attachment-grid empty">No attachments selected.</div>
+          </div>
+        </form>
+
+        <div class="toolbar wrap mt8">
+          <input id="entrySearch" type="search" placeholder="Search entries..." />
+          <select id="entryFilterType">
+            <option value="">All types</option>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+          <select id="entryFilterReceipt">
+            <option value="">All receipt states</option>
+            <option value="has">Has attachment</option>
+            <option value="missing">Missing attachment</option>
+          </select>
+          <select id="entrySort">
+            <option value="date_desc">Newest First</option>
+            <option value="date_asc">Oldest First</option>
+            <option value="amount_desc">Highest Amount</option>
+            <option value="amount_asc">Lowest Amount</option>
+            <option value="vendor">Vendor</option>
+            <option value="category">Category</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Classification</th>
+                <th>Description</th>
+                <th>Vendor</th>
+                <th>Attach</th>
+                <th class="right">Amount</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="entryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header stretch">
+          <div>
+            <h2>Mileage Tracker</h2>
+            <p class="muted">Track business trips by job and tax year for deduction support.</p>
+          </div>
+          <div class="toolbar wrap">
+            <button id="saveTripBtn" class="btn" disabled>Save Trip</button>
+            <button id="clearTripBtn" class="btn btn-secondary" disabled>Clear Trip</button>
+          </div>
+        </div>
+        <form id="tripForm" class="form-grid two-col">
+          <input id="editingTripId" type="hidden" />
+          <label>Date<input id="tripDate" type="date" /></label>
+          <label>Miles<input id="tripMiles" type="number" min="0" step="0.1" /></label>
+          <label>From<input id="tripFrom" /></label>
+          <label>To<input id="tripTo" /></label>
+          <label>Purpose<input id="tripPurpose" placeholder="Inspection, supply run, showing, etc." /></label>
+          <label>IRS Rate<input id="tripRate" type="number" min="0" step="0.001" /></label>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Purpose</th>
+                <th class="right">Miles</th>
+                <th class="right">Rate</th>
+                <th class="right">Value</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tripTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header stretch">
+          <div>
+            <h2>Reports</h2>
+            <p class="muted">Generate print-ready handoff reports for your tax professional.</p>
+          </div>
+          <div class="toolbar wrap">
+            <button id="printJobReportBtn" class="btn btn-secondary" disabled>Job PDF / Print</button>
+            <button id="downloadJobCsvBtn" class="btn btn-secondary" disabled>Job CSV</button>
+            <button id="vendorCsvBtn" class="btn btn-secondary">Vendor CSV</button>
+          </div>
+        </div>
+        <div class="summary-list" id="jobSummaryBox"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="attachmentDialog" class="attachment-dialog">
+    <div class="dialog-head">
+      <h3>Attachment Preview</h3>
+      <button id="closeAttachmentDialog" class="btn btn-secondary">Close</button>
+    </div>
+    <div id="attachmentDialogBody"></div>
+  </dialog>
+
+  <datalist id="vendorList"></datalist>
+
+  <script src="app.js"></script>
+</body>
+</html>
