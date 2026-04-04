@@ -371,3 +371,5 @@ body.is-mobile .attachment-view iframe { min-height: 58vh; }
   body.is-desktop .main-content { display: grid; gap: 18px; min-width: 0; }
   body.is-desktop .sidebar { position: sticky; top: 96px; }
 }
+
+.build-badge { display:inline-block; margin-top:8px; padding:6px 10px; border-radius:999px; background: var(--soft); border:1px solid var(--line); color: var(--muted); font-size:0.82rem; font-weight:700; }

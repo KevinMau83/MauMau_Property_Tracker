@@ -1,43 +1,29 @@
-# MauMau Property Tracker V3
+# MauMau Property Tracker V6.1
 
-A static, mobile-friendly web app designed for GitHub Pages.
+This is the corrected V6.1 package for GitHub Pages.
 
-## What V3 adds
-- richer job fields for tax handoff
-- purchase/sale closing cost tracking
-- loan fee tracking
-- annual dashboard with category and vendor summaries
-- multiple image/PDF attachments per ledger entry
-- stronger entry filtering and sorting
-- mileage tracker by job
-- printable annual and job reports
-- CSV exports for jobs, annual summary, and vendors
-- JSON backup/restore
-- IndexedDB storage with a separate attachment store
-- installable PWA behavior
+## What is fixed in V6.1
+- version labels are aligned to V6.1
+- the README now matches the actual build
+- manifest and service worker now match the live build
+- stronger cache-busting for GitHub Pages and installed app updates
+- mobile-first layout remains in place
+- Google Drive export remains included
 
-## Deploy to GitHub Pages
-1. Create a GitHub repo.
-2. Upload all files from this folder.
-3. In repo settings, enable GitHub Pages from the main branch root.
-4. Open the deployed URL on your phone and use "Install" if supported.
+## Deploy / update on GitHub Pages
+1. Replace all existing repo files with the files in this folder.
+2. Commit the changes.
+3. Open the live GitHub Pages URL in Safari.
+4. Refresh once or twice so the new service worker installs.
+5. Re-add to Home Screen if you installed an older version before.
 
 ## Storage model
-- day-to-day storage is kept in the browser on your phone/device using IndexedDB
+- day-to-day storage stays in the browser on your phone/device using IndexedDB
 - backups can be exported as JSON and restored later
-- this version does not do automatic Google Drive sync yet; use exported backups for safety
+- Google Drive export is supported after you add your own Google OAuth client ID
 
 ## Recommended workflow
 - keep each property as its own job
-- attach receipts and PDFs to each expense/income line
+- attach receipts and PDFs to each ledger line
 - export a backup regularly
-- use the annual report and job report for tax handoff
-
-
-V4 updates:
-- MauMau logo branding and light blue design system
-- favicon, Apple touch icon, and PWA app icons
-- branded splash/loading screen
-- dark mode toggle with clearer labels
-- branded PDF/print report headers using the MauMau logo
-- updated service worker cache for app assets
+- use the annual and job reports for tax handoff
