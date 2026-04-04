@@ -140,6 +140,13 @@ function selectedJob() {
 }
 
 
+function syncViewportMode() {
+  const mobile = window.matchMedia('(max-width: 900px)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  document.body.classList.toggle('is-mobile', mobile);
+  document.body.classList.toggle('is-desktop', !mobile);
+}
+
+
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
@@ -1069,11 +1076,14 @@ function wireEvents() {
   $('downloadJobCsvBtn').onclick = () => { const job = selectedJob(); if (job) downloadTextFile(`${(job.name || 'job').replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-ledger.csv`, jobCsv(job), 'text/csv'); };
   $('closeAttachmentDialog').onclick = () => $('attachmentDialog').close();
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installBtn').classList.remove('hidden'); });
+  window.addEventListener('resize', syncViewportMode, { passive: true });
+  window.addEventListener('orientationchange', syncViewportMode, { passive: true });
   $('installBtn').onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('installBtn').classList.add('hidden'); };
 }
 
 async function init() {
   initTheme();
+  syncViewportMode();
   renderCategoryOptions();
   wireEvents();
   clearEntryForm();
