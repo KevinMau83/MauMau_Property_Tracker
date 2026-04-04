@@ -1,4 +1,5 @@
 const DB_NAME = 'maumau-property-tracker-v3';
+const APP_VERSION = '6.1';
 const META_STORE = 'meta';
 const ATTACH_STORE = 'attachments';
 const META_KEY = 'main';
@@ -15,7 +16,7 @@ const DEFAULT_CATEGORIES = [
 ];
 const IRS_DEFAULT_RATE = 0.70;
 
-let state = { version: 4, jobs: [], lastBackupAt: '' };
+let state = { version: 6.1, jobs: [], lastBackupAt: '' };
 let selectedJobId = null;
 let deferredPrompt = null;
 let pendingAttachments = [];
@@ -76,12 +77,12 @@ async function dbDelete(storeName, key) {
 
 async function loadState() {
   const loaded = await dbGet(META_STORE, META_KEY).catch(() => null);
-  const base = loaded && Array.isArray(loaded.jobs) ? loaded : { version: 4, jobs: [], lastBackupAt: '' };
+  const base = loaded && Array.isArray(loaded.jobs) ? loaded : { version: 6.1, jobs: [], lastBackupAt: '' };
   state = migrateState(base);
 }
 
 function migrateState(raw) {
-  const next = { version: 4, lastBackupAt: raw.lastBackupAt || '', jobs: [] };
+  const next = { version: 6.1, lastBackupAt: raw.lastBackupAt || '', jobs: [] };
   next.jobs = (raw.jobs || []).map(job => ({
     id: job.id || uid(),
     name: job.name || '',
@@ -1093,7 +1094,13 @@ async function init() {
   renderAll();
   const splash = $('appSplash');
   if (splash) setTimeout(() => splash.classList.add('hidden'), 450);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations()
+      .then(regs => Promise.all(regs.map(reg => {
+        const url = (reg.active && reg.active.scriptURL) || '';
+        return url.includes('sw.js?v=6.1') ? Promise.resolve() : reg.unregister();
+      })))
+      .catch(() => {})
+      .finally(() => navigator.serviceWorker.register('sw.js?v=6.1', { scope: './' }).catch(() => {}));
 }
 
 init();
