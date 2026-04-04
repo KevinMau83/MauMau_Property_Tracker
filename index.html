@@ -32,9 +32,19 @@
       <button id="installBtn" class="btn btn-secondary hidden">Install</button>
       <button id="themeBtn" class="btn btn-secondary">Dark Mode</button>
       <button id="backupBtn" class="btn btn-secondary">Export Backup</button>
+      <button id="shareBackupBtn" class="btn btn-secondary">Share Backup</button>
+      <button id="driveExportBtn" class="btn btn-secondary">Google Drive Export</button>
       <label class="btn btn-secondary file-label">Import Backup<input id="restoreInput" type="file" accept="application/json" hidden /></label>
     </div>
   </header>
+
+  <nav class="section-nav">
+    <a href="#dashboardSection" class="nav-chip">Dashboard</a>
+    <a href="#jobSection" class="nav-chip">Job</a>
+    <a href="#ledgerSection" class="nav-chip">Ledger</a>
+    <a href="#mileageSection" class="nav-chip">Mileage</a>
+    <a href="#reportsSection" class="nav-chip">Reports</a>
+  </nav>
 
   <main class="app-shell">
     <aside class="panel sidebar">
@@ -68,7 +78,7 @@
     </aside>
 
     <section class="main-content">
-      <section class="panel">
+      <section id="dashboardSection" class="panel">
         <div class="panel-header stretch">
           <div>
             <h2>Dashboard</h2>
@@ -102,7 +112,7 @@
         </div>
       </section>
 
-      <section class="panel">
+      <section id="jobSection" class="panel">
         <div class="panel-header stretch">
           <div>
             <h2 id="jobHeading">No job selected</h2>
@@ -156,7 +166,7 @@
         </form>
       </section>
 
-      <section class="panel">
+      <section id="ledgerSection" class="panel">
         <div class="panel-header stretch">
           <div>
             <h2>Expense & Income Ledger</h2>
@@ -210,6 +220,12 @@
             <div id="attachmentPreview" class="attachment-grid empty">No attachments selected.</div>
           </div>
         </form>
+        <div class="live-impact-grid mt8">
+          <article class="stat-card compact"><span>Current Expenses</span><strong id="liveCurrentExpenses">$0.00</strong></article>
+          <article class="stat-card compact"><span>Current Income</span><strong id="liveCurrentIncome">$0.00</strong></article>
+          <article class="stat-card compact"><span>Current Profit</span><strong id="liveCurrentProfit">$0.00</strong></article>
+          <article class="stat-card compact"><span>After Save / Edit</span><strong id="liveProjectedProfit">$0.00</strong><small id="liveImpactNote" class="muted">Changes update live as you type.</small></article>
+        </div>
 
         <div class="toolbar wrap mt8">
           <input id="entrySearch" type="search" placeholder="Search entries..." />
@@ -253,7 +269,7 @@
         </div>
       </section>
 
-      <section class="panel">
+      <section id="mileageSection" class="panel">
         <div class="panel-header stretch">
           <div>
             <h2>Mileage Tracker</h2>
@@ -273,6 +289,12 @@
           <label>Purpose<input id="tripPurpose" placeholder="Inspection, supply run, showing, etc." /></label>
           <label>IRS Rate<input id="tripRate" type="number" min="0" step="0.001" /></label>
         </form>
+        <div class="live-impact-grid mt8">
+          <article class="stat-card compact"><span>Current Miles</span><strong id="liveCurrentMiles">0.0</strong></article>
+          <article class="stat-card compact"><span>Current Mileage Value</span><strong id="liveCurrentMileageValue">$0.00</strong></article>
+          <article class="stat-card compact"><span>After Save / Edit</span><strong id="liveProjectedMileageValue">$0.00</strong><small id="liveTripNote" class="muted">Mileage changes update live as you type.</small></article>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
@@ -292,7 +314,7 @@
         </div>
       </section>
 
-      <section class="panel">
+      <section id="reportsSection" class="panel">
         <div class="panel-header stretch">
           <div>
             <h2>Reports</h2>
